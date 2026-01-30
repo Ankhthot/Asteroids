@@ -62,8 +62,9 @@ def main():
             for shot in shots:
                 if asteroid.collides_with(shot):
                     log_event("asteroid_shot")
-                    asteroid.kill()  # remove asteroid from all groups
-                    shot.kill()      # remove shot from all groups
+                    asteroid.split()  # split instead of kill
+                    shot.kill()
+
 
 
         # Check collisions between player and asteroids
