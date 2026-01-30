@@ -7,6 +7,7 @@ from asteroidfield import AsteroidField
 import sys
 
 
+
 def main():
     pygame.init()
 
@@ -55,6 +56,15 @@ def main():
 
         # Update all objects
         updatable.update(dt)
+
+        # Check collisions between shots and asteroids
+        for asteroid in asteroids:
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    log_event("asteroid_shot")
+                    asteroid.kill()  # remove asteroid from all groups
+                    shot.kill()      # remove shot from all groups
+
 
         # Check collisions between player and asteroids
         for asteroid in asteroids:
