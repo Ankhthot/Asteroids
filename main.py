@@ -10,6 +10,14 @@ def main():
 
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    # Groups
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+    # Add Player class to these groups
+    Player.containers = (updatable, drawable)
+
+
     # Instantiate player in the middle of the screen
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
@@ -26,8 +34,15 @@ def main():
             if event.type == pygame.QUIT:
                 return
 
+        updatable.update(dt) # Update all objects in updatable group
+        
         screen.fill("black")
-        player.draw(screen)
+
+            # Draw all objects in drawable group
+        for obj in drawable:
+            obj.draw(screen)
+
+            player.draw(screen)
 
         pygame.display.flip()
 
